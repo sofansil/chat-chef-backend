@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import * as dotenv from "dotenv";
+import OpenAI from "openai";
 
 // Express 애플리케이션 객체 생성
 // 이 객체를 통해 라우터 등록, 미들웨어 설정, 서버 실행 등을 할 수 있음
@@ -25,10 +26,38 @@ app.use(cors()); // cors(): 공란으로 두면 모든 출처에 대해 CORS 허
 app.use(express.json()); // for parsing application/jso
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+const chatTest = async () => {
+  try {
+    // API 호출 예시
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
+      temperature: 1,
+      max_tokens: 4000,
+      messages: [
+        {
+          role: "user",
+          content: "나 지금 선릉인데 서울역까지 가는 최단코스 어떻게 돼?",
+        },
+      ],
+    });
+    console.log("🚀 response:", response.choices[0].message);
+  } catch (error) {
+    // try에서 에러났을때 처리할 구문
+    console.log(error);
+  }
+};
+
 // 서버 실행
 app.listen(8080, () => {
-  console.log("서버 ON", process.env.CLIENT_URL);
+  console.log("서버 ON", process.env.OPENAI_API_KEY);
+  chatTest();
 });
+
+
 
 /** 설치할 패키지
  * 1. express: node.js를 사용해서 손쉽게 서버를 구성할 수 있도록 도와주는 라이브러리
