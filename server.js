@@ -111,7 +111,7 @@ app.post("/message", async (req, res) => {
 
 // 서버 실행
 app.listen(8080, () => {
-  console.log("서버 ON", process.env.OPENAI_API_KEY);
+  console.log("서버 ON");
   // chatTest();
 });
 
